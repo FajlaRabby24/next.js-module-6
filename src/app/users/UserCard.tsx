@@ -1,5 +1,6 @@
 "use client";
 
+import { getSecretKey } from "@/lib/server-utils";
 import { useState } from "react";
 
 interface User {
@@ -14,6 +15,9 @@ interface UserCardProps {
 
 const UserCard = ({ user }: UserCardProps) => {
   const [likes, setLikes] = useState(0);
+  const apiKey = getSecretKey();
+  console.log(apiKey);
+  // console.log(process.env.My_SECRET, process.env.NEXT_PUBLIC_ANALYTICS_ID);
   return (
     <div className="card card-border bg-base-100 ">
       <div className="card-body">

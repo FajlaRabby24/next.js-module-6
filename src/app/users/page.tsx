@@ -1,3 +1,4 @@
+import { getSecretKey } from "@/lib/server-utils";
 import UserCard from "./UserCard";
 
 interface User {
@@ -21,6 +22,8 @@ const fetchUsers = async (): Promise<User[]> => {
 
 const UsersPage = async () => {
   const users = await fetchUsers();
+  const apiKey = await getSecretKey();
+  console.log(apiKey);
 
   return (
     <div className="min-h-screen max-w-6xl mx-auto p-8">
